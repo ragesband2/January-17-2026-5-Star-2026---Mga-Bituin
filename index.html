@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Star 2026 - Mga Bituin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: #f39c12;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+        }
+        
+        .star-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .star-table th, .star-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .star-table th {
+            background: rgba(243, 156, 18, 0.2);
+            font-size: 1.2rem;
+        }
+        
+        .star-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .star-table tr:hover {
+            background: rgba(243, 156, 18, 0.1);
+        }
+        
+        .star-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+            cursor: pointer;
+        }
+        
+        .star-img:hover {
+            animation: colorGlow 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(243, 156, 18, 0.8);
+            transform: scale(1.05);
+        }
+        
+        @keyframes colorGlow {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+            }
+            25% {
+                filter: hue-rotate(90deg) saturate(120%);
+                box-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(140%);
+                box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+            }
+            75% {
+                filter: hue-rotate(270deg) saturate(120%);
+                box-shadow: 0 0 15px rgba(155, 89, 182, 0.5);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(100%);
+                box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+            }
+        }
+        
+        .star-name {
+            font-weight: bold;
+            color: #f39c12;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .star-name:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+        }
+        
+        .star-rating {
+            color: #f1c40f;
+            font-size: 1.2rem;
+        }
+        
+        .star-description {
+            font-style: italic;
+            color: #ecf0f1;
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            background: #2ecc71;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .speaking {
+            opacity: 1;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+        
+        .controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .voice-toggle {
+            background: rgba(243, 156, 18, 0.2);
+            border: 1px solid #f39c12;
+            color: #fff;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-toggle:hover {
+            background: rgba(243, 156, 18, 0.4);
+        }
+        
+        .voice-toggle.active {
+            background: rgba(243, 156, 18, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>5 Star 2026 - Mga Bituin</h1>
+        
+        <div class="controls">
+            <button class="voice-toggle active" id="maleVoice">Lalaking Boses</button>
+            <button class="voice-toggle" id="femaleVoice">Babaying Boses</button>
+        </div>
+        
+        <table class="star-table">
+            <thead>
+                <tr>
+                    <th>Larawan</th>
+                    <th>Pangalan</th>
+                    <th>Rating</th>
+                    <th>Deskripsyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/reinalyn2026/100/100.jpg" alt="Reinalyn" class="star-img"></td>
+                    <td><span class="star-name" data-voice="Reinalyn ay isang bituin na nagmamahal sa sining at musika. Siya ay kilala sa kanyang talento sa pag-awit at pagpinta.">Reinalyn</span><span class="voice-indicator"></span></td>
+                    <td class="star-rating">⭐⭐⭐⭐⭐</td>
+                    <td class="star-description">Angela Babae ng Musika</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/pearl2026/100/100.jpg" alt="Pearl" class="star-img"></td>
+                    <td><span class="star-name" data-voice="Pearl ay isang mahusay na manunulat at mananaliksik. Siya ay nagbibigay ng karunungan sa pamamagitan ng kanyang mga akda.">Pearl</span><span class="voice-indicator"></span></td>
+                    <td class="star-rating">⭐⭐⭐⭐⭐</td>
+                    <td class="star-description">Ang Diwata ng Karunungan</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/veronica2026/100/100.jpg" alt="Veronica" class="star-img"></td>
+                    <td><span class="star-name" data-voice="Veronica ay isang lider na may malasakit sa kapwa. Siya ay nagtutulungan sa mga nangangailangan sa pamamagitan ng kanyang organisasyon.">Veronica</span><span class="voice-indicator"></span></td>
+                    <td class="star-rating">⭐⭐⭐⭐⭐</td>
+                    <td class="star-description">Ang Ina ng Pagmamahal</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/ricel2026/100/100.jpg" alt="Ricel" class="star-img"></td>
+                    <td><span class="star-name" data-voice="Ricel ay isang babaeng may matapang na puso. Siya ay lumalaban para sa karapatan ng mga kababaihan sa lipunan.">Ricel</span><span class="voice-indicator"></span></td>
+                    <td class="star-rating">⭐⭐⭐⭐⭐</td>
+                    <td class="star-description">Ang Lakambini ng Katapangan</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/reychelle2026/100/100.jpg" alt="Reychelle" class="star-img"></td>
+                    <td><span class="star-name" data-voice="Reychelle ay isang inspirasyon sa kabataan. Siya ay nagtataguyod ng edukasyon at pag-unlad ng mga bata.">Reychelle</span><span class="voice-indicator"></span></td>
+                    <td class="star-rating">⭐⭐⭐⭐⭐</td>
+                    <td class="star-description">Ang Ilaw ng Kabataan</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Voice settings
+        let selectedVoice = 'male';
+        let voices = [];
+        
+        // Initialize voices
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+        
+        // Wait for voices to be loaded
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        
+        // Voice toggle buttons
+        document.getElementById('maleVoice').addEventListener('click', function() {
+            selectedVoice = 'male';
+            this.classList.add('active');
+            document.getElementById('femaleVoice').classList.remove('active');
+        });
+        
+        document.getElementById('femaleVoice').addEventListener('click', function() {
+            selectedVoice = 'female';
+            this.classList.add('active');
+            document.getElementById('maleVoice').classList.remove('active');
+        });
+        
+        // Speak function
+        function speak(text, voiceType) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set the language to Filipino
+            utterance.lang = 'tl-PH';
+            
+            // Find and set the appropriate voice
+            const voice = voices.find(v => 
+                (voiceType === 'male' && v.name.toLowerCase().includes('male')) || 
+                (voiceType === 'female' && v.name.toLowerCase().includes('female'))
+            );
+            
+            if (voice) {
+                utterance.voice = voice;
+            } else {
+                // If no specific gender voice is found, use the first available Filipino voice
+                const filipinoVoice = voices.find(v => v.lang.includes('tl') || v.lang.includes('fil'));
+                if (filipinoVoice) {
+                    utterance.voice = filipinoVoice;
+                }
+            }
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+            
+            return utterance;
+        }
+        
+        // Add click event to star names
+        document.querySelectorAll('.star-name').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.getAttribute('data-voice');
+                const indicator = this.nextElementSibling;
+                
+                // Start speaking
+                const utterance = speak(text, selectedVoice);
+                
+                // Show voice indicator
+                indicator.classList.add('speaking');
+                
+                // Hide voice indicator when speech ends
+                utterance.onend = function() {
+                    indicator.classList.remove('speaking');
+                };
+            });
+        });
+        
+        // Add click event to star images
+        document.querySelectorAll('.star-img').forEach(element => {
+            element.addEventListener('click', function() {
+                const name = this.parentElement.nextElementSibling.querySelector('.star-name').textContent;
+                const text = `Ito ang larawan ni ${name}. Isang 5-star na bituin para sa taong 2026.`;
+                
+                // Start speaking
+                const utterance = speak(text, selectedVoice);
+                
+                // Find the voice indicator
+                const indicator = this.parentElement.nextElementSibling.querySelector('.voice-indicator');
+                
+                // Show voice indicator
+                indicator.classList.add('speaking');
+                
+                // Hide voice indicator when speech ends
+                utterance.onend = function() {
+                    indicator.classList.remove('speaking');
+                };
+            });
+        });
+    </script>
+</body>
+</html>
